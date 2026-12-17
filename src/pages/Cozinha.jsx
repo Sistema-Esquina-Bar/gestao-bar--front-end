@@ -12,7 +12,7 @@ function minutosDesde(instante) {
 const SETORES = [
   {
     setor: 'espetinho',
-    titulo: 'Espetinhos',
+    titulo: '🔥 Espetinhos',
     classe: 'setor-espetinhos',
     colunas: [
       { status: 'fila', titulo: '◉ Na fila', classe: 'fila', acao: 'preparando', texto: 'Iniciar' },

@@ -62,6 +62,10 @@ export async function apiLogin(email, senha) {
     throw new Error('Não foi possível falar com a API. Ela está rodando?');
   }
   const data = await response.json().catch(() => null);
+  if (response.status === 403 && token) {
+    // o cargo pode ter sido alterado pelo gerente depois do login: confere de novo
+    window.dispatchEvent(new Event('espetinho:permissao-negada'));
+  }
   if (!response.ok) {
     const erro = new Error(mensagem(data, 'E-mail ou senha inválidos.'));
     erro.status = response.status;

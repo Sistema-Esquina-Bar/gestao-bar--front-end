@@ -51,6 +51,13 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('espetinho:sessao-expirada', sair);
   }, [sair]);
 
+    // o gerente pode ter mudado o cargo depois do login: relê o usuário quando a API negar algo
+  useEffect(() => {
+    const reler = () => api('/me').then((pessoa) => setUsuario(paraSessao(pessoa))).catch(() => {});
+    window.addEventListener('espetinho:permissao-negada', reler);
+    return () => window.removeEventListener('espetinho:permissao-negada', reler);
+  }, []);
+  
   // listas que dependem de quem entrou
   useEffect(() => {
     if (!usuario?.funcoes.length) return;

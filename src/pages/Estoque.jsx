@@ -73,7 +73,7 @@ export default function Estoque() {
       <div className="cabeca">
         <div><h1>Estoque</h1><p>{dados.produtos.length} produtos · {categorias.length} categorias</p></div>
         <div className="acoes-estoque">
-          <button className="btn btn-secundario" onClick={() => setSetoresAberto(true)}>Setores</button>
+          <button className="btn btn-secundario" onClick={() => setSetoresAberto(true)}>🔥 Setores</button>
           <button className="btn btn-secundario" onClick={() => setCategoriaNova(true)}>＋ Nova categoria</button>
           <button className="btn btn-novo" onClick={() => setProduto({ nome: '', cat: 0, preco: '', custo: '', estoque: 0, minEstoque: 5 })}>＋ Novo produto</button>
         </div>
