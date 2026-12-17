@@ -1,4 +1,4 @@
-// sem barra no final: os caminhos já começam com "/" (ex.: "/login"); com barra dupla a API responde 404
+// sem barra no final: os caminhos já começam com "/" (ex.: "/login")
 const API_URL = (import.meta.env.VITE_API_URL || 'https://gestao-bar-yvcx.onrender.com').replace(/\/+$/, '');
 
 export function getToken() {
@@ -21,6 +21,23 @@ function mensagem(data, padrao) {
   return padrao;
 }
 
+// O fetch falhou. Descobre se a API foi alcançada (e o navegador bloqueou, CORS) ou não.
+async function explicarFalha() {
+  try {
+    await fetch(`${API_URL}/`, { mode: 'no-cors' });
+    return new Error(
+      `A API respondeu, mas o navegador não deixou o site usar a resposta (CORS). ` +
+      `No Render, em Environment, coloque ${window.location.origin} na variável CORS_ORIGINS. ` +
+      `Se a API estava dormindo, espere 1 minuto e tente de novo.`
+    );
+  } catch {
+    return new Error(
+      `Não consegui alcançar a API em ${API_URL}. ` +
+      `Confira a variável VITE_API_URL na Vercel (apague se existir) e se a API está ligada.`
+    );
+  }
+}
+
 export async function api(path, options = {}) {
   const token = getToken();
   const headers = new Headers(options.headers || {});
@@ -33,8 +50,7 @@ export async function api(path, options = {}) {
   try {
     response = await fetch(`${API_URL}${path}`, { ...options, headers });
   } catch {
-    throw new Error('Não foi possível falar com a API. Ela está rodando?');
-    throw new Error(`Não foi possível falar com a API (${API_URL}). Se o endereço está certo, é bloqueio de CORS: confira CORS_ORIGINS no Render.`);
+    throw await explicarFalha();
   }
   if (response.status === 204) return null;
 
@@ -65,7 +81,7 @@ export async function apiLogin(email, senha) {
       body,
     });
   } catch {
-    throw new Error('Não foi possível falar com a API. Ela está rodando?');
+    throw await explicarFalha();
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) {
