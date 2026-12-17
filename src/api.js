@@ -34,6 +34,7 @@ export async function api(path, options = {}) {
     response = await fetch(`${API_URL}${path}`, { ...options, headers });
   } catch {
     throw new Error('Não foi possível falar com a API. Ela está rodando?');
+    throw new Error(`Não foi possível falar com a API (${API_URL}). Se o endereço está certo, é bloqueio de CORS: confira CORS_ORIGINS no Render.`);
   }
   if (response.status === 204) return null;
 
