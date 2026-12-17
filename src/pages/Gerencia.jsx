@@ -188,7 +188,7 @@ function EstoqueGerencial({ dados }) {
         {baixos.length ? <div className="tabela-wrap"><table className="tabela-compacta">
           <thead><tr><th>Produto</th><th>Estoque atual</th><th>Mínimo</th><th>Sugestão de reposição</th></tr></thead>
           <tbody>{baixos.map((produto) => <tr key={produto.id}><td>{produto.nome}</td><td>{produto.estoque}</td><td>{produto.minEstoque}</td><td>{Math.max(0, produto.minEstoque * 2 - produto.estoque)}</td></tr>)}</tbody>
-        </table></div> : <p className="vazio">Tudo abastecido. 👌</p>}
+        </table></div> : <p className="vazio">Tudo abastecido.</p>}
       </section>
     </>
   );

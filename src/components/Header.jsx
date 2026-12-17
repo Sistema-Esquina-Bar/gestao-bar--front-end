@@ -23,10 +23,10 @@ export default function Header() {
       <div className="topo-in">
         <Link to={inicio}><Marca /></Link>
         <nav className="menu">
-          {(garcom || gerente) && <NavLink to="/comandas" className={({ isActive }) => (isActive ? 'on' : '')}>📋 Comandas</NavLink>}
-          {(cozinha || gerente) && <NavLink to="/cozinha" className={({ isActive }) => (isActive ? 'on' : '')}>👨‍🍳 Cozinha</NavLink>}
-          {gerente && <NavLink to="/estoque" className={({ isActive }) => (isActive ? 'on' : '')}>📦 Estoque</NavLink>}
-          {gerente && <NavLink to="/gerencia" className={({ isActive }) => (isActive ? 'on' : '')}>📊 Gerência</NavLink>}
+          {(garcom || gerente) && <NavLink to="/comandas" className={({ isActive }) => (isActive ? 'on' : '')}>Comandas</NavLink>}
+          {(cozinha || gerente) && <NavLink to="/cozinha" className={({ isActive }) => (isActive ? 'on' : '')}>Cozinha</NavLink>}
+          {gerente && <NavLink to="/estoque" className={({ isActive }) => (isActive ? 'on' : '')}>Estoque</NavLink>}
+          {gerente && <NavLink to="/gerencia" className={({ isActive }) => (isActive ? 'on' : '')}>Gerência</NavLink>}
         </nav>
         <div className="usuario">
           <div><b>{usuario.nome}</b><small>{funcoes.join(' · ')}</small></div>

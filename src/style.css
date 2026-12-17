@@ -10,7 +10,8 @@ a { text-decoration: none; color: inherit; }
 
 /* marca */
 .marca { display: flex; align-items: center; gap: 12px; }
-.marca .icone { width: 36px; height: 36px; border-radius: 50%; background: var(--dourado); display: grid; place-items: center; font-size: 18px; }
+.marca .icone { width: 36px; height: 36px; border-radius: 50%; background: var(--dourado); display: grid; place-items: center; font-size: 18px; overflow: hidden; flex-shrink: 0; }
+.marca .icone img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .marca strong { font-size: 22px; color: #fff; display: block; line-height: 1; }
 .marca small { font-size: 11px; letter-spacing: 3px; color: #d9b5a8; text-transform: uppercase; }
 
@@ -317,3 +318,11 @@ body.cozinha-body { min-height: 100vh; background: #26090d; color: #fff; }
   .abas-gerencia { width: 100%; }
   .abas-gerencia button { flex: 1 1 42%; }
 }
+
+.setor-cozinha { margin-bottom: 30px; }
+.setor-cozinha > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 30px 'Bebas Neue', sans-serif; letter-spacing: 1px; color: #e7a119; text-transform: uppercase; }
+.setor-cozinha > h2 span { padding: 4px 11px; border-radius: 99px; background: #4a151b; color: #fff; font: 600 13px 'Barlow', sans-serif; letter-spacing: 0; }
+.setor-cozinha.setor-outros > h2 { color: #7fd1a4; }
+.setor-cozinha.setor-outros .coluna-cozinha { border-top-color: #4aa3c7; }
+.setor-cozinha.setor-outros .coluna-cozinha.prontos { border-top-color: #32a660; }
+.setor-cozinha .coluna-cozinha { min-height: 200px; }

@@ -37,6 +37,7 @@ function converter({ categorias, produtos, pedidos, vendas, fechamentos }) {
         pedidoId: item.lote, // itens enviados juntos
         observacao: item.observacao,
         cozinha: item.cozinha,
+        setor: item.setor,
         filaEm: ms(item.fila_em),
         iniciouEm: ms(item.iniciou_em),
         prontoEm: ms(item.pronto_em),
@@ -132,9 +133,14 @@ export function DadosProvider({ children }) {
       })),
     })), [executar]);
 
-  const atualizarStatusPedido = useCallback((comandaId, lote, status) =>
-    executar(() => patch(`/Pedido/${comandaId}/lotes/${lote}/status`, { status })), [executar]);
+   // "setor" limita a mudança aos itens daquele setor dentro do lote (espetinho ou cozinha)
+  const atualizarStatusPedido = useCallback((comandaId, lote, status, setor) =>
+    executar(() => patch(`/Pedido/${comandaId}/lotes/${lote}/status`, { status, setor })), [executar]);
 
+  // usa o id do item (mais seguro que a posição na lista, que muda a cada atualização)
+  const atualizarStatusItemPorId = useCallback((itemId, status) =>
+    executar(() => patch(`/Item/${itemId}/status`, { status })), [executar]);
+  
   const mudarItem = useCallback((comandaId, indice, status) => {
     const item = itemDe(comandaId, indice);
     return item ? executar(() => patch(`/Item/${item.id}/status`, { status })) : false;
@@ -154,8 +160,11 @@ export function DadosProvider({ children }) {
   const cancelarComanda = useCallback((comandaId) =>
     executar(() => post(`/Pedido/${comandaId}/cancelar`)), [executar]);
 
-  const adicionarCategoria = useCallback((categoria, cozinha = false) =>
-    executar(() => post('/Categoria', { categoria, cozinha })), [executar]);
+  const adicionarCategoria = useCallback((categoria, setor = 'balcao') =>
+    executar(() => post('/Categoria', { categoria, setor })), [executar]);
+
+  const editarSetorCategoria = useCallback((categoriaId, setor) =>
+    executar(() => patch(`/Categoria/${categoriaId}`, { setor })), [executar]);
 
   const salvarProduto = useCallback((produto) => executar(async () => {
     const categoria = dados.categoriasInfo[produto.cat];
@@ -184,7 +193,8 @@ export function DadosProvider({ children }) {
   return (
     <DadosContext.Provider value={{
       dados, carregado, abrirComanda, adicionarPedido, atualizarStatusPedido, atualizarStatusItem,
-      marcarEntregue, cancelarItem, fecharComanda, cancelarComanda, adicionarCategoria, salvarProduto,
+      atualizarStatusItemPorId, editarSetorCategoria, marcarEntregue,
+      cancelarItem, fecharComanda, cancelarComanda, adicionarCategoria, salvarProduto,
       removerProduto, adicionarEstoque, registrarFechamento,
     }}>
       {children}

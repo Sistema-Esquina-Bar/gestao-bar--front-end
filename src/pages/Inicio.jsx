@@ -8,11 +8,11 @@ export default function Inicio() {
     <div className="conteudo">
       <Marca />
       <p className="tag">Área dos funcionários</p>
-      <h1>Da brasa<br />pra mesa,<br /><span>sem perder pedido.</span></h1>
+      <h1>Da brasa,<br /><span> pra mesa.</span><br /></h1>
       <div className="papeis">
-        <div className="papel">📋<b>Garçom</b><span>Comandas pelo celular</span></div>
-        <div className="papel">👨‍🍳<b>Cozinha</b><span>Pedidos em tempo real</span></div>
-        <div className="papel">📊<b>Gerente</b><span>Vendas, caixa e estoque</span></div>
+        <div className="papel"><b>Garçom</b><span>Comandas pelo celular</span></div>
+        <div className="papel"><b>Cozinha</b><span>Pedidos em tempo real</span></div>
+        <div className="papel"><b>Gerente</b><span>Vendas, caixa e estoque</span></div>
       </div>
       <div className="acoes">
         <Link className="btn btn-dourado" to="/login">Entrar no sistema</Link>
