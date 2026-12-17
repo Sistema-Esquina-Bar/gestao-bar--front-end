@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL || 'https://gestao-bar-yvcx.onrender.com/';
+// sem barra no final: os caminhos já começam com "/" (ex.: "/login"); com barra dupla a API responde 404
+const API_URL = (import.meta.env.VITE_API_URL || 'https://gestao-bar-yvcx.onrender.com').replace(/\/+$/, '');
 
 export function getToken() {
   return localStorage.getItem('espetinho:token');
@@ -41,6 +42,10 @@ export async function api(path, options = {}) {
     setToken(null); // sessão expirada: o AuthContext volta para o login
     window.dispatchEvent(new Event('espetinho:sessao-expirada'));
   }
+  if (response.status === 403 && token) {
+    // o cargo pode ter sido alterado pelo gerente depois do login: confere de novo
+    window.dispatchEvent(new Event('espetinho:permissao-negada'));
+  }
   if (!response.ok) {
     const erro = new Error(mensagem(data, 'Não foi possível concluir a operação.'));
     erro.status = response.status;
@@ -62,10 +67,6 @@ export async function apiLogin(email, senha) {
     throw new Error('Não foi possível falar com a API. Ela está rodando?');
   }
   const data = await response.json().catch(() => null);
-  if (response.status === 403 && token) {
-    // o cargo pode ter sido alterado pelo gerente depois do login: confere de novo
-    window.dispatchEvent(new Event('espetinho:permissao-negada'));
-  }
   if (!response.ok) {
     const erro = new Error(mensagem(data, 'E-mail ou senha inválidos.'));
     erro.status = response.status;
